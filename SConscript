@@ -497,7 +497,7 @@ arm_compute_env.Append(LINKFLAGS=[undefined_flag])
 arm_compute_env.Append(CPPPATH =[Dir("./src/core/").path] )
 
 if env['os'] != 'openbsd':
-    if env['os'] == 'windows':
+    if env['os'] == 'windows' or env['os'] == 'qnx':
         arm_compute_env.Append(LIBS = [])
     else:
         arm_compute_env.Append(LIBS = ['dl'])
