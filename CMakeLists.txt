@@ -373,6 +373,9 @@ if(ARM_COMPUTE_BUILD_EXAMPLES)
       $<BUILD_INTERFACE:${ARM_COMPUTE_PUBLIC_INCLUDE}>
       $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>
     )
+    if(QNX)
+      list(APPEND ARM_COMPUTE_TARGETS ${test_name})
+    endif()
   endforeach()
 
   # NEON Examples
@@ -386,6 +389,9 @@ if(ARM_COMPUTE_BUILD_EXAMPLES)
       $<BUILD_INTERFACE:${ARM_COMPUTE_PUBLIC_INCLUDE}>
       $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>
     )
+    if(QNX)
+      list(APPEND ARM_COMPUTE_TARGETS ${test_name})
+    endif()
   endforeach()
 
   # Set common properties
