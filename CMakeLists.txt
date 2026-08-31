@@ -346,7 +346,7 @@ if(ARM_COMPUTE_BUILD_TESTING)
     COMPILE_OPTIONS "${ARM_COMPUTE_ARCH};${ARM_COMPUTE_COMMON_CCXX_FLAGS}"
     INCLUDE_DIRECTORIES "${ARM_COMPUTE_PUBLIC_INCLUDE};${ARM_COMPUTE_COMMON_INCLUDE}"
     COMPILE_DEFINITIONS "${ARM_COMPUTE_DEFINES}"
-    LINK_LIBRARIES "arm_compute;arm_compute_graph"
+    LINK_LIBRARIES "arm_compute_graph;arm_compute"
 
     # Adjusted for relative location of installed arm_compute lib
     INSTALL_RPATH "$ORIGIN/../${CMAKE_INSTALL_LIBDIR}"
@@ -403,7 +403,7 @@ if(ARM_COMPUTE_BUILD_EXAMPLES)
   )
 
   # Now set the linking properties which differ between the NEON and Graph examples
-  set_target_properties(${EXAMPLE_GRAPH_NAMES} PROPERTIES LINK_LIBRARIES "arm_compute;arm_compute_graph")
+  set_target_properties(${EXAMPLE_GRAPH_NAMES} PROPERTIES LINK_LIBRARIES "arm_compute_graph;arm_compute")
   set_target_properties(${EXAMPLE_NEON_NAMES} PROPERTIES LINK_LIBRARIES arm_compute)
 endif(ARM_COMPUTE_BUILD_EXAMPLES)
 
